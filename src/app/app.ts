@@ -1,5 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { environment } from '../environments/environment';
+import { AuthService } from '../core/services/auth';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -7,6 +11,12 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('vehiclepartrecommendation_frontend');
+export class App implements OnInit {
+  
+  constructor(
+  ){}
+
+  ngOnInit(): void {
+
+  }
 }

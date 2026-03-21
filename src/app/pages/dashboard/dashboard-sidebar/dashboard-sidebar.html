@@ -1,0 +1,46 @@
+<aside class="sidebar">
+
+  <!-- Brand -->
+  <div class="sidebar-brand">
+    <span class="brand-name">Vehicle Part</span>
+  </div>
+
+  <!-- Overview -->
+  <div class="sidebar-section">
+    <span class="section-label">Overview</span>
+    @for (item of overviewNav; track item.route) {
+      <a class="nav-item"
+         [routerLink]="item.route"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }">
+        <span class="nav-icon" [attr.data-icon]="item.icon"></span>
+        {{ item.label }}
+        @if (item.badge) {
+          <span class="nav-badge">{{ item.badge }}</span>
+        }
+      </a>
+    }
+  </div>
+
+  <!-- Store -->
+  <div class="sidebar-section">
+    <span class="section-label">Store</span>
+    @for (item of storeNav; track item.route) {
+      <a class="nav-item" [routerLink]="item.route" routerLinkActive="active">
+        <span class="nav-icon" [attr.data-icon]="item.icon"></span>
+        {{ item.label }}
+      </a>
+    }
+  </div>
+
+  <!-- System -->
+  <div class="sidebar-section">
+    <span class="section-label">System</span>
+    @for (item of systemNav; track item.route) {
+      <a class="nav-item" [routerLink]="item.route" routerLinkActive="active">
+        <span class="nav-icon" [attr.data-icon]="item.icon"></span>
+        {{ item.label }}
+      </a>
+    }
+  </div>
+</aside>

@@ -1,1 +1,124 @@
-/* You can add global styles to this file, and also import other style files */
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --sidebar-w:     240px;
+  --topbar-h:      64px;
+
+  --bg:            #f7f6f3;
+  --surface:       #ffffff;
+  --surface2:      #f2f0ec;
+  --border:        #e8e4dd;
+  --border2:       #d8d3cb;
+
+  --text:          #1c1a17;
+  --muted:         #8a8070;
+  --faint:         #b8b0a4;
+
+  --accent:        #d4622a;
+  --accent-bg:     #fdf0eb;
+  --accent-hover:  #be531f;
+
+  --green:         #1e7a4a;
+  --green-bg:      #edf7f2;
+  --blue:          #1a5fa8;
+  --blue-bg:       #eaf1fb;
+  --amber:         #b07218;
+  --amber-bg:      #fdf4e0;
+  --red:           #c0392b;
+  --red-bg:        #fdf2f1;
+
+  --shadow:        0 1px 3px rgba(28,26,23,.06), 0 4px 16px rgba(28,26,23,.04);
+  --shadow-md:     0 2px 8px rgba(28,26,23,.08), 0 8px 32px rgba(28,26,23,.06);
+
+  --radius:        10px;
+  --radius-lg:     14px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ── Shared card style (used across components) ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+
+.card-subtitle {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.card-action {
+  font-size: .78rem;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background .15s;
+
+  &:hover {
+    background: var(--accent-bg);
+  }
+}
+
+/* ── Status pills ── */
+.status-pill {
+  display: inline-block;
+  font-size: .66rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.s-pending   { background: var(--amber-bg); color: var(--amber); }
+.s-shipped   { background: var(--blue-bg);  color: var(--blue);  }
+.s-delivered { background: var(--green-bg); color: var(--green); }
+.s-cancelled { background: var(--red-bg);   color: var(--red);   }
+
+/* ── Fade-up animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
