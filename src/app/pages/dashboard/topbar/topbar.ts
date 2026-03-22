@@ -29,11 +29,8 @@ export class Topbar {
     this.isUserMenuOpen.set(false);
   }
 
-  logout(): void {
+ async logout(): Promise<void> {
     this.closeMenu();
-    this.authService.logout().subscribe((resp:any)=>{
-      this.authService._currentUser.set(null);
-      this._router.navigate(['/login'])
-    });
+    this.authService.logout();
   }
 }
