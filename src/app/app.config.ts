@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from 'core/interceptors/auth-interceptor';
 import { AuthService } from 'core/services/auth';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 
 function initAuth(authService: AuthService) {
@@ -16,6 +17,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+    provideAnimationsAsync(),
     provideHttpClient(withInterceptors([authInterceptor])),
      {
       provide:    APP_INITIALIZER,

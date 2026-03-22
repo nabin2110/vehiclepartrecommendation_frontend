@@ -1,0 +1,195 @@
+:host {
+  display: block;
+}
+
+.page-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page-sub {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+// ── Card ──────────────────────────────────────────
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  height: 100%;
+}
+
+.card-section-title {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: 16px;
+}
+
+.optional-tag {
+  font-size: .68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--surface2);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+// ── Material field overrides ──────────────────────
+::ng-deep {
+
+    .mat-mdc-form-field-subscript-wrapper{
+        display: none;
+    }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--border) !important;
+  }
+
+  .mat-mdc-form-field:hover {
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--border2) !important;
+    }
+  }
+
+  .mat-mdc-form-field.mat-focused {
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--accent) !important;
+    }
+  }
+}
+
+// ── Submit button ─────────────────────────────────
+.btn-submit {
+  background-color: var(--accent) !important;
+  color: #fff !important;
+
+  mat-spinner {
+    display: inline-block;
+    margin-right: 6px;
+
+    ::ng-deep circle {
+      stroke: #fff !important;
+    }
+  }
+
+  &:disabled {
+    opacity: .6 !important;
+  }
+}
+
+// ── Drop zone ─────────────────────────────────────
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  background: var(--surface2);
+
+  &:hover,
+  &.is-dragging {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+
+    .drop-icon {
+      color: var(--accent);
+    }
+  }
+}
+
+.drop-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--faint);
+  display: block;
+  margin: 0 auto 10px;
+  transition: color .2s;
+}
+
+.drop-title {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.drop-sub {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+// ── Preview ───────────────────────────────────────
+.img-preview-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.img-preview {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-remove-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, .5) !important;
+  color: #fff !important;
+  width: 30px !important;
+  height: 30px !important;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    transform: translate(-6%, -72%);
+  }
+
+  &:hover {
+    background: rgba(192, 57, 43, .85) !important;
+  }
+}
+
+.img-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .75rem;
+  color: var(--muted);
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}

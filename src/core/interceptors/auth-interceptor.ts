@@ -17,9 +17,7 @@ import {
   catchError, finalize
 }                      from 'rxjs';
 
-// ══════════════════════════════════════════════════════════
-// SKIP LIST — these URLs never trigger a refresh attempt
-// ══════════════════════════════════════════════════════════
+
 const SKIP_REFRESH_URLS = [
   `${environment.apiUrl}/auth/initiate-login`, // challenge request
   `${environment.apiUrl}/auth/login`,          // login itself
@@ -28,18 +26,12 @@ const SKIP_REFRESH_URLS = [
   `${environment.sanctumUrl}/sanctum/csrf-cookie`,
 ];
 
-// ══════════════════════════════════════════════════════════
-// MODULE-LEVEL STATE
-// Shared across all requests in the same session
-// Resets handled inside the functions below
-// ══════════════════════════════════════════════════════════
+
 let isRefreshing  = false;
 let refreshFailed = false;
 let refreshToken$ = new BehaviorSubject<string | null>(null);
 
-// ══════════════════════════════════════════════════════════
-// INTERCEPTOR
-// ══════════════════════════════════════════════════════════
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router      = inject(Router);
@@ -77,11 +69,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════
-// ATTACH CSRF
-// Adds X-XSRF-TOKEN header to POST/PUT/PATCH/DELETE
-// Laravel validates this against the XSRF-TOKEN cookie
-// ══════════════════════════════════════════════════════════
+
 function attachCsrf(
   req:         HttpRequest<unknown>,
   authService: AuthService
@@ -101,17 +89,12 @@ function attachCsrf(
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// IS SKIPPED
-// ══════════════════════════════════════════════════════════
+
 function isSkipped(url: string): boolean {
   return SKIP_REFRESH_URLS.some(skip => url.includes(skip));
 }
 
-// ══════════════════════════════════════════════════════════
-// DO REFRESH
-// Called when the first 401 is encountered
-// ══════════════════════════════════════════════════════════
+
 function doRefresh(
   req:         HttpRequest<unknown>,
   next:        HttpHandlerFn,
@@ -123,8 +106,7 @@ function doRefresh(
   refreshFailed = false;
   refreshToken$.next(null);   // block queued requests
 
-  // Use authService.refreshToken() — single source of truth
-  // It handles updating _currentUser, csrf, and timer internally
+
   return authService.refreshToken().pipe(
 
     switchMap(() => {
@@ -138,13 +120,8 @@ function doRefresh(
     }),
 
     catchError((refreshError) => {
-      // Refresh failed — mark so queued requests don't retry
       refreshFailed = true;
       refreshToken$.next('failed');   // unblock queue with failure signal
-
-      // authService.refreshToken() already called _clearSession()
-      // and router.navigate(['/login']) internally
-      // so nothing else needed here ✅
 
       return throwError(() => refreshError);
     }),
@@ -155,11 +132,7 @@ function doRefresh(
   );
 }
 
-// ══════════════════════════════════════════════════════════
-// WAIT AND RETRY
-// Called for requests that come in WHILE refresh is in progress
-// They wait for refreshToken$ to emit then retry
-// ══════════════════════════════════════════════════════════
+
 function waitAndRetry(
   req:  HttpRequest<unknown>,
   next: HttpHandlerFn
@@ -169,12 +142,10 @@ function waitAndRetry(
     take(1),
     switchMap((token) => {
 
-      // Refresh failed — drop this queued request
       if (token === 'failed') {
         return throwError(() => new Error('Refresh failed — request cancelled'));
       }
 
-      // Refresh succeeded — retry queued request
       return next(req);
     })
   );

@@ -27,6 +27,7 @@ export class DashboardSidebar {
 
   overviewNav: NavItem[] = [
     { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
+    { label: 'Categories', icon: 'dashboard', route: '/dashboard/categories' },
     { label: 'Orders',    icon: 'orders',    route: '/dashboard/orders',   badge: 12 },
     { label: 'Products',  icon: 'products',  route: '/dashboard/products' },
     { label: 'Customers', icon: 'customers', route: '/dashboard/customers' },

@@ -1,0 +1,94 @@
+<div class="row g-3">
+
+  <!-- Header -->
+  <div class="col-12">
+    <div class="d-flex align-items-center justify-content-between">
+      <div>
+        <h5 class="page-title mb-0">Create Category</h5>
+        <p class="page-sub mb-0">Add a new product category</p>
+      </div>
+      <button mat-stroked-button routerLink="/dashboard/categories">
+        <mat-icon>list</mat-icon>
+        All Categories
+      </button>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="col-12">
+    <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+      <div class="card-body">
+
+        <div class="col-12 col-md-7">
+          <div>
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Category Name</mat-label>
+
+              <input matInput formControlName="name" placeholder="e.g. Electronics, Footwear" autocomplete="off" />
+
+            </mat-form-field>
+            <app-validation-error [control]="categoryForm.get('name')!"></app-validation-error>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-5">
+          <div>
+
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <p class="card-section-title mb-0">Image</p>
+              <span class="optional-tag">Optional</span>
+            </div>
+
+            @if (previewUrl()) {
+
+            <!-- Preview -->
+            <div class="img-preview-wrap">
+              <img [src]="previewUrl()" class="img-preview" alt="preview" />
+              <button mat-icon-button type="button" class="img-remove-btn" (click)="removeImage()">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+            <p class="img-meta mt-2">
+              <mat-icon class="meta-icon">image</mat-icon>
+              {{ selectedFile()?.name }}
+            </p>
+            <button mat-stroked-button type="button" class="w-100 mt-1" (click)="fileInput.click()">
+              <mat-icon>swap_horiz</mat-icon>
+              Replace
+            </button>
+
+            } @else {
+
+            <!-- Drop zone -->
+            <div class="drop-zone" [class.is-dragging]="isDragging()" (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" (click)="fileInput.click()">
+              <mat-icon class="drop-icon">cloud_upload</mat-icon>
+              <p class="drop-title">Drop image or click to browse</p>
+              <p class="drop-sub">JPG, PNG, WebP · Max 2MB</p>
+            </div>
+
+            }
+
+            <input #fileInput type="file" accept="image/*" class="d-none" (change)="onFileSelected($event)" />
+
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-2">
+          <button mat-flat-button type="submit" class="btn-submit" [disabled]="isLoading() || categoryForm.invalid">
+            @if (isLoading()) {
+                <div class="d-flex align-items-center">
+                    <mat-spinner diameter="16" />
+                    Saving…
+                </div>
+            } @else {
+            Create Category
+            }
+          </button>
+
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+</div>
