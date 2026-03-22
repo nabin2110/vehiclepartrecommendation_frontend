@@ -10,7 +10,6 @@ export const routes: Routes = [
     {
         path:'login',
         loadComponent:()=>import('./pages/auth/login/login/login').then(c => c.Login),
-        canActivate:[guestGuard]
     },
     ...dashboardRoutes,
     { path: '**', redirectTo: 'login' },

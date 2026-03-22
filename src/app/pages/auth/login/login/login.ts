@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../../../core/services/auth';
@@ -12,7 +12,7 @@ import { catchError, finalize, of } from 'rxjs';
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
-export class Login {
+export class Login implements OnInit {
 
   loginForm: FormGroup;
   isLoading   = signal(false);
@@ -29,6 +29,13 @@ export class Login {
       password:   ['', [Validators.required, Validators.minLength(8)]],
       rememberMe: [false],
     });
+  }
+
+
+  ngOnInit(): void {
+    if (this.authService.isLoggedIn()) {
+      this.router.navigate(['/dashboard']);
+    }
   }
 
   onSubmit(): void {
