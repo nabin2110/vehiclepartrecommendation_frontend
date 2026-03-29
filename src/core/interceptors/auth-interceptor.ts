@@ -23,7 +23,7 @@ const SKIP_REFRESH_URLS = [
   `${environment.apiUrl}/auth/login`,          // login itself
   `${environment.apiUrl}/auth/refresh`,        // refresh itself
   `${environment.apiUrl}/auth/logout`,         // logout
-  `${environment.sanctumUrl}/sanctum/csrf-cookie`,
+  `${environment.url}/sanctum/csrf-cookie`,
 ];
 
 

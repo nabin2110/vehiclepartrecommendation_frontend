@@ -3,13 +3,18 @@ import {
   FormBuilder, FormGroup,
   ReactiveFormsModule, Validators
 } from '@angular/forms';
-import { RouterLink }            from '@angular/router';
+import { Router, RouterLink }            from '@angular/router';
 import { MatButtonModule }       from '@angular/material/button';
 import { MatFormFieldModule }    from '@angular/material/form-field';
 import { MatInputModule }        from '@angular/material/input';
 import { MatIconModule }         from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ValidationError } from "core/shared/validation-error/validation-error";
+import { CategoryService } from '../services/category';
+import { catchError, finalize, of } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { setBackendValidationMessage } from 'core/helper/backend-validation';
+import { formGroupToFormData } from 'core/helper/form-to-formdata';
 
 @Component({
   selector:    'app-category-form',
@@ -35,7 +40,12 @@ export class CategoryForm implements OnInit {
   selectedFile  = signal<File | null>(null);
   isDragging    = signal(false);
 
-  constructor(private readonly _fb: FormBuilder) {}
+  constructor(
+    private readonly _fb: FormBuilder,
+    private readonly _categoryService:CategoryService,
+    private readonly _snackBar:MatSnackBar,
+    private readonly _router:Router
+  ) {}
 
   ngOnInit(): void {
     this.categoryForm = this._fb.group({
@@ -78,6 +88,29 @@ export class CategoryForm implements OnInit {
       return;
     }
     this.isLoading.set(true);
-    // your API call here
+    let payload = formGroupToFormData(this.categoryForm);
+    if (this.selectedFile()) {
+      payload.append('image_file', this.selectedFile()!);
+    }
+    this._categoryService.store(payload)
+    .pipe(
+      finalize(()=>{this.isLoading.set(false)}),
+      catchError((err)=>{
+        if(err.status == 422){
+          setBackendValidationMessage(this.categoryForm,err.error?.errors)
+        }
+        return of([]);
+      })
+    )
+    .subscribe((resp:any)=>{
+      if(resp.success){
+        this._snackBar.open('Saved successfully', 'Close', {
+          duration: 3000,
+          horizontalPosition:'right',
+          verticalPosition:'top'
+        });
+        this._router.navigateByUrl('/dashboard/categories');
+      }
+    })
   }
 }
